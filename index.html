@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite - Smart Cafe</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>QuickBite ☕</h1>
+
+        <nav>
+            <a href="#menu">Menu</a>
+            <a href="#combos">Combos</a>
+            <a href="#order">Order Now</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Cafe Banner -->
+        <section class="banner">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200"
+                 alt="QuickBite Cafe Interior">
+
+            <h2>Welcome to QuickBite</h2>
+            <p>Fresh Food, Delicious Taste, Quick Service!</p>
+        </section>
+
+        <!-- Menu -->
+        <section id="menu">
+            <h2>Our Menu</h2>
+
+            <div id="category-filters">
+                <button>All</button>
+                <button>Coffee</button>
+                <button>Snacks</button>
+                <button>Meals</button>
+            </div>
+
+            <p id="loading">Loading menu...</p>
+
+            <div id="menu-container"></div>
+        </section>
+
+        <!-- Combo Offers -->
+        <section id="combos">
+            <h2>Combo Offers</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Combo</th>
+                        <th>Items</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Morning Combo</td>
+                        <td>Coffee + Sandwich</td>
+                        <td>₹99</td>
+                    </tr>
+
+                    <tr>
+                        <td>Snack Combo</td>
+                        <td>Burger + Juice</td>
+                        <td>₹149</td>
+                    </tr>
+
+                    <tr>
+                        <td>Lunch Combo</td>
+                        <td>Meals + Juice</td>
+                        <td>₹199</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Bill Estimator -->
+        <section id="bill">
+            <h2>Quick Bill Estimator</h2>
+
+            <label for="bill-price">Price:</label>
+            <input type="number" id="bill-price" placeholder="Enter price">
+
+            <label for="bill-quantity">Quantity:</label>
+            <input type="number" id="bill-quantity" min="1" value="1">
+
+            <p>Total: ₹<span id="bill-total">0</span></p>
+        </section>
+
+        <!-- Order Form -->
+        <section id="order">
+            <h2>Place Your Pickup Order</h2>
+
+            <form id="order-form">
+
+                <label for="customer-name">Customer Name:</label>
+                <input type="text" id="customer-name" placeholder="Enter your name">
+                <small id="name-error"></small>
+
+                <label for="food-item">Food Item:</label>
+                <select id="food-item">
+                    <option value="">Select an item</option>
+                </select>
+
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" min="1" value="1">
+                <small id="quantity-error"></small>
+
+                <button type="submit">Place Order</button>
+
+            </form>
+        </section>
+
+        <!-- Recent Orders -->
+        <section id="recent-orders">
+            <h2>Recent Orders</h2>
+
+            <div id="orders-container"></div>
+
+            <button id="clear-orders">Clear Orders</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 QuickBite Cafe. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
