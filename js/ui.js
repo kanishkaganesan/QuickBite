@@ -1,17 +1,23 @@
-// Display menu cards
+// ==================================
+// DISPLAY MENU CARDS
+// ==================================
+
 export function displayMenu(items) {
 
     const menuContainer = document.getElementById("menu-container");
 
-    // Use map(), object destructuring and template literals
     menuContainer.innerHTML = items.map(
         ({ id, name, category, price, image }) => `
-        
+
             <article class="menu-card" data-id="${id}">
 
                 <img src="${image}" alt="${name}">
 
-                <h3>${name}</h3>
+                <h3>
+                    <a href="details.html?id=${encodeURIComponent(id)}">
+                        ${name}
+                    </a>
+                </h3>
 
                 <p>${category}</p>
 
@@ -33,7 +39,10 @@ export function displayMenu(items) {
 }
 
 
-// Update food selection dropdown
+// ==================================
+// UPDATE FOOD SELECTION DROPDOWN
+// ==================================
+
 export function updateFoodOptions(items) {
 
     const foodSelect = document.getElementById("food-item");
