@@ -193,6 +193,15 @@ button:hover {
     border-radius: 8px;
 }
 
+.menu-card a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.menu-card a:hover {
+    text-decoration: underline;
+}
+
 
 /* ==================================
    10. COMBO TABLE
@@ -271,7 +280,101 @@ small {
 
 
 /* ==================================
-   13. FOOTER
+   13. CONFIRMATION MODAL
+================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    padding: 35px;
+    width: 90%;
+    max-width: 420px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px var(--shadow-color);
+    animation: modalAppear 0.3s ease;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+}
+
+.modal-content button {
+    margin: 5px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 28px;
+    padding: 0 8px;
+}
+
+.close-modal:hover {
+    background: transparent;
+    color: var(--primary-color);
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==================================
+   14. TOAST NOTIFICATION
+================================== */
+
+.toast {
+    visibility: hidden;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #333333;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/* ==================================
+   15. FOOTER
 ================================== */
 
 footer {
@@ -283,7 +386,7 @@ footer {
 
 
 /* ==================================
-   14. TABLET LAYOUT
+   16. TABLET LAYOUT
 ================================== */
 
 @media (max-width: 768px) {
@@ -301,7 +404,7 @@ footer {
 
 
 /* ==================================
-   15. MOBILE LAYOUT
+   17. MOBILE LAYOUT
 ================================== */
 
 @media (max-width: 480px) {
@@ -326,6 +429,17 @@ footer {
 
     .banner h2 {
         font-size: 24px;
+    }
+
+    .modal-content {
+        padding: 25px 15px;
+    }
+
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
     }
 
 }
