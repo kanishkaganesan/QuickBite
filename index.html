@@ -1,4 +1,3 @@
-?variant="standard" title="QuickBite – Corrected index.html" id="63821"}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,6 +17,7 @@
 
     <!-- Header -->
     <header>
+
         <h1>QuickBite ☕</h1>
 
         <nav>
@@ -30,7 +30,9 @@
         <button id="theme-toggle" type="button">
             🌙 Dark Mode
         </button>
+
     </header>
+
 
     <main>
 
@@ -54,13 +56,42 @@
 
             <h2>Our Menu</h2>
 
+            <!-- Search Menu -->
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search food items..."
+            >
+
+            <!-- Sort Menu -->
+            <select id="sort-options">
+
+                <option value="default">Default Order</option>
+
+                <option value="low-high">
+                    Price: Low to High
+                </option>
+
+                <option value="high-low">
+                    Price: High to Low
+                </option>
+
+            </select>
+
+
             <!-- Category Filters -->
             <div id="category-filters">
+
                 <button type="button">All</button>
+
                 <button type="button">Coffee</button>
+
                 <button type="button">Snacks</button>
+
                 <button type="button">Meals</button>
+
             </div>
+
 
             <p id="loading">Loading menu...</p>
 
@@ -148,7 +179,9 @@
 
             <form id="order-form">
 
-                <label for="customer-name">Customer Name:</label>
+                <label for="customer-name">
+                    Customer Name:
+                </label>
 
                 <input
                     type="text"
@@ -160,7 +193,9 @@
                 <small id="name-error"></small>
 
 
-                <label for="food-item">Food Item:</label>
+                <label for="food-item">
+                    Food Item:
+                </label>
 
                 <select id="food-item" required>
 
@@ -169,7 +204,9 @@
                 </select>
 
 
-                <label for="quantity">Quantity:</label>
+                <label for="quantity">
+                    Quantity:
+                </label>
 
                 <input
                     type="number"
@@ -182,7 +219,9 @@
                 <small id="quantity-error"></small>
 
 
-                <button type="submit">Place Order</button>
+                <button type="submit">
+                    Place Order
+                </button>
 
             </form>
 
