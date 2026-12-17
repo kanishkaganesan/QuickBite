@@ -1,4 +1,47 @@
-/* General Styling */
+/* ==================================
+   1. CSS VARIABLES – LIGHT THEME
+================================== */
+
+:root {
+    --bg-color: #fffaf3;
+    --text-color: #333333;
+    --header-color: #5c3024;
+    --primary-color: #8b4935;
+    --hover-color: #5c3024;
+    --accent-color: #ffd18a;
+    --section-color: #f5e4d0;
+    --card-color: #ffffff;
+    --border-color: #dddddd;
+    --input-border: #cccccc;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --error-color: red;
+}
+
+
+/* ==================================
+   2. DARK THEME VARIABLES
+================================== */
+
+body.dark-mode {
+    --bg-color: #1e1e1e;
+    --text-color: #f1f1f1;
+    --header-color: #29201d;
+    --primary-color: #a9654c;
+    --hover-color: #c0785e;
+    --accent-color: #ffd18a;
+    --section-color: #302823;
+    --card-color: #292929;
+    --border-color: #555555;
+    --input-border: #666666;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --error-color: #ff7777;
+}
+
+
+/* ==================================
+   3. GENERAL STYLING
+================================== */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,14 +50,19 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #fffaf3;
-    color: #333;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-/* Header and Navigation */
+
+/* ==================================
+   4. HEADER AND NAVIGATION
+================================== */
+
 header {
-    background-color: #5c3024;
+    background-color: var(--header-color);
     color: white;
     padding: 20px 40px;
     display: flex;
@@ -34,24 +82,50 @@ nav a {
 }
 
 nav a:hover {
-    color: #ffd18a;
+    color: var(--accent-color);
 }
 
-/* Sections */
+
+/* ==================================
+   5. THEME TOGGLE BUTTON
+================================== */
+
+#theme-toggle {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#theme-toggle:hover {
+    background-color: var(--hover-color);
+}
+
+
+/* ==================================
+   6. SECTIONS
+================================== */
+
 section {
     padding: 40px 8%;
 }
 
 h2 {
-    color: #5c3024;
+    color: var(--primary-color);
     margin-bottom: 20px;
     text-align: center;
 }
 
-/* Cafe Banner */
+
+/* ==================================
+   7. CAFE BANNER
+================================== */
+
 .banner {
     text-align: center;
-    background-color: #f5e4d0;
+    background-color: var(--section-color);
 }
 
 .banner img {
@@ -66,7 +140,11 @@ h2 {
     font-size: 32px;
 }
 
-/* Category Buttons */
+
+/* ==================================
+   8. CATEGORY BUTTONS
+================================== */
+
 #category-filters {
     display: flex;
     justify-content: center;
@@ -76,7 +154,7 @@ h2 {
 }
 
 button {
-    background-color: #8b4935;
+    background-color: var(--primary-color);
     color: white;
     border: none;
     padding: 10px 18px;
@@ -85,10 +163,14 @@ button {
 }
 
 button:hover {
-    background-color: #5c3024;
+    background-color: var(--hover-color);
 }
 
-/* Menu Cards */
+
+/* ==================================
+   9. MENU CARDS
+================================== */
+
 #menu-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -96,10 +178,11 @@ button:hover {
 }
 
 .menu-card {
-    background-color: white;
+    background-color: var(--card-color);
+    color: var(--text-color);
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px var(--shadow-color);
     text-align: center;
 }
 
@@ -110,27 +193,36 @@ button:hover {
     border-radius: 8px;
 }
 
-/* Combo Table */
+
+/* ==================================
+   10. COMBO TABLE
+================================== */
+
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: white;
+    background-color: var(--card-color);
+    color: var(--text-color);
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     padding: 14px;
     text-align: center;
 }
 
 th {
-    background-color: #8b4935;
+    background-color: var(--primary-color);
     color: white;
 }
 
-/* Bill and Order Form */
+
+/* ==================================
+   11. BILL AND ORDER FORM
+================================== */
+
 #bill, #order {
-    background-color: #f5e4d0;
+    background-color: var(--section-color);
     border-radius: 10px;
 }
 
@@ -138,8 +230,10 @@ input, select {
     width: 100%;
     padding: 12px;
     margin: 8px 0 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--input-border);
     border-radius: 6px;
+    background-color: var(--card-color);
+    color: var(--text-color);
 }
 
 label {
@@ -147,7 +241,7 @@ label {
 }
 
 small {
-    color: red;
+    color: var(--error-color);
     display: block;
 }
 
@@ -157,21 +251,43 @@ small {
     margin-top: 15px;
 }
 
-/* Recent Orders */
+
+/* ==================================
+   12. RECENT ORDERS
+================================== */
+
 #orders-container {
     margin-bottom: 20px;
 }
 
-/* Footer */
+.order-card {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+
+/* ==================================
+   13. FOOTER
+================================== */
+
 footer {
-    background-color: #5c3024;
+    background-color: var(--header-color);
     color: white;
     text-align: center;
     padding: 20px;
 }
 
-/* Tablet Layout */
+
+/* ==================================
+   14. TABLET LAYOUT
+================================== */
+
 @media (max-width: 768px) {
+
     #menu-container {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -180,10 +296,16 @@ footer {
         flex-direction: column;
         gap: 15px;
     }
+
 }
 
-/* Mobile Layout */
+
+/* ==================================
+   15. MOBILE LAYOUT
+================================== */
+
 @media (max-width: 480px) {
+
     #menu-container {
         grid-template-columns: 1fr;
     }
@@ -205,4 +327,5 @@ footer {
     .banner h2 {
         font-size: 24px;
     }
+
 }
