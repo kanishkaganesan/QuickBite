@@ -17,7 +17,6 @@
 
     <!-- Header -->
     <header>
-
         <h1>QuickBite ☕</h1>
 
         <nav>
@@ -30,26 +29,20 @@
         <button id="theme-toggle" type="button">
             🌙 Dark Mode
         </button>
-
     </header>
-
 
     <main>
 
         <!-- Cafe Banner -->
         <section class="banner">
-
             <img
                 src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200"
                 alt="QuickBite Cafe Interior"
             >
 
             <h2>Welcome to QuickBite</h2>
-
             <p>Fresh Food, Delicious Taste, Quick Service!</p>
-
         </section>
-
 
         <!-- Menu Section -->
         <section id="menu">
@@ -65,33 +58,18 @@
 
             <!-- Sort Menu -->
             <select id="sort-options">
-
                 <option value="default">Default Order</option>
-
-                <option value="low-high">
-                    Price: Low to High
-                </option>
-
-                <option value="high-low">
-                    Price: High to Low
-                </option>
-
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
             </select>
-
 
             <!-- Category Filters -->
             <div id="category-filters">
-
                 <button type="button">All</button>
-
                 <button type="button">Coffee</button>
-
                 <button type="button">Snacks</button>
-
                 <button type="button">Meals</button>
-
             </div>
-
 
             <p id="loading">Loading menu...</p>
 
@@ -99,14 +77,12 @@
 
         </section>
 
-
         <!-- Combo Offers -->
         <section id="combos">
 
             <h2>Combo Offers</h2>
 
             <table>
-
                 <thead>
                     <tr>
                         <th>Combo</th>
@@ -116,7 +92,6 @@
                 </thead>
 
                 <tbody>
-
                     <tr>
                         <td>Morning Combo</td>
                         <td>Coffee + Sandwich</td>
@@ -134,13 +109,10 @@
                         <td>Meals + Juice</td>
                         <td>₹199</td>
                     </tr>
-
                 </tbody>
-
             </table>
 
         </section>
-
 
         <!-- Bill Estimator -->
         <section id="bill">
@@ -171,7 +143,6 @@
 
         </section>
 
-
         <!-- Order Form -->
         <section id="order">
 
@@ -179,6 +150,7 @@
 
             <form id="order-form">
 
+                <!-- Customer Name -->
                 <label for="customer-name">
                     Customer Name:
                 </label>
@@ -192,18 +164,30 @@
 
                 <small id="name-error"></small>
 
+                <!-- Customer Phone -->
+                <label for="customer-phone">
+                    Phone Number:
+                </label>
 
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Enter your 10-digit phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+                <!-- Food Item -->
                 <label for="food-item">
                     Food Item:
                 </label>
 
                 <select id="food-item" required>
-
                     <option value="">Select an item</option>
-
                 </select>
 
-
+                <!-- Quantity -->
                 <label for="quantity">
                     Quantity:
                 </label>
@@ -218,7 +202,6 @@
 
                 <small id="quantity-error"></small>
 
-
                 <button type="submit">
                     Place Order
                 </button>
@@ -226,7 +209,6 @@
             </form>
 
         </section>
-
 
         <!-- Recent Orders -->
         <section id="recent-orders">
@@ -240,7 +222,6 @@
             </button>
 
         </section>
-
 
         <!-- Order Confirmation Modal -->
         <div id="confirm-modal" class="modal">
@@ -271,20 +252,21 @@
 
         </div>
 
-
         <!-- Toast Notification -->
-        <div id="toast" class="toast" role="status" aria-live="polite">
+        <div
+            id="toast"
+            class="toast"
+            role="status"
+            aria-live="polite"
+        >
             Added to cart!
         </div>
 
     </main>
 
-
     <!-- Footer -->
     <footer>
-
         <p>&copy; 2026 QuickBite Cafe. All Rights Reserved.</p>
-
     </footer>
 
 </body>
