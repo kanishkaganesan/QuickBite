@@ -2,7 +2,7 @@
 // IMPORT FUNCTIONS FROM MODULES
 // ==================================
 
-import { loadMenu } from "./api.js";
+import { loadMenu, placeOrder } from "./api.js";
 
 import {
     displayMenu,
@@ -19,7 +19,10 @@ import {
 } from "./utils.js";
 
 
-// Store menu items
+// ==================================
+// GLOBAL VARIABLES
+// ==================================
+
 let menuItems = [];
 
 let activeCategory = "All";
@@ -28,7 +31,7 @@ let pendingOrder = null;
 
 
 // ==================================
-// 1. LOAD MENU
+// 1. LOAD MENU FROM SUPABASE
 // ==================================
 
 async function initializeMenu() {
@@ -48,13 +51,14 @@ async function initializeMenu() {
     } catch (error) {
 
         document.getElementById("menu-container").textContent =
-            "Unable to load menu.";
+            "Unable to load menu. Please try again.";
 
-        console.error(error);
+        console.error("Menu loading error:", error);
 
     } finally {
 
         loading.style.display = "none";
+
     }
 }
 
@@ -95,9 +99,11 @@ function renderFilteredMenu() {
         filteredItems = [...filteredItems].sort(
             (a, b) => b.price - a.price
         );
+
     }
 
     displayMenu(filteredItems);
+
 }
 
 
@@ -117,7 +123,7 @@ filters.addEventListener("click", function(event) {
 });
 
 
-// Live search with 300ms debounce
+// Live search with debounce
 let searchTimeout;
 
 searchInput.addEventListener("input", function() {
@@ -150,7 +156,9 @@ const toast = document.getElementById("toast");
 let toastTimeout;
 
 
-function showToast() {
+function showToast(message) {
+
+    toast.textContent = message;
 
     toast.classList.add("show");
 
@@ -182,7 +190,7 @@ menuContainer.addEventListener("click", function(event) {
     const itemId = Number(button.dataset.id);
 
     const item = menuItems.find(
-        food => food.id === itemId
+        food => Number(food.id) === itemId
     );
 
     if (!item) {
@@ -193,12 +201,8 @@ menuContainer.addEventListener("click", function(event) {
 
     foodSelect.value = item.id;
 
-    // Show toast notification
-    toast.textContent = "Added to cart!";
+    showToast("Item selected!");
 
-    showToast();
-
-    // Scroll to order form
     document.getElementById("order").scrollIntoView({
         behavior: "smooth"
     });
@@ -251,6 +255,7 @@ function displayOrders() {
         ordersContainer.textContent = "No orders yet.";
 
         return;
+
     }
 
     orders.forEach(order => {
@@ -292,7 +297,6 @@ const confirmOrderButton = document.getElementById("confirm-order");
 const cancelOrderButton = document.getElementById("cancel-order");
 
 
-// Open modal
 function openModal() {
 
     confirmModal.style.display = "flex";
@@ -300,7 +304,6 @@ function openModal() {
 }
 
 
-// Close modal
 function hideModal() {
 
     confirmModal.style.display = "none";
@@ -336,6 +339,7 @@ confirmModal.addEventListener("click", function(event) {
         hideModal();
 
         pendingOrder = null;
+
     }
 
 });
@@ -349,6 +353,7 @@ document.addEventListener("keydown", function(event) {
         hideModal();
 
         pendingOrder = null;
+
     }
 
 });
@@ -364,6 +369,8 @@ orderForm.addEventListener("submit", function(event) {
 
     const name = document.getElementById("customer-name").value.trim();
 
+    const phone = document.getElementById("customer-phone").value.trim();
+
     const foodId = Number(
         document.getElementById("food-item").value
     );
@@ -373,6 +380,7 @@ orderForm.addEventListener("submit", function(event) {
     );
 
 
+    // Validate customer name
     if (name.length < 3) {
 
         document.getElementById("customer-name").setCustomValidity(
@@ -384,35 +392,62 @@ orderForm.addEventListener("submit", function(event) {
         document.getElementById("customer-name").setCustomValidity("");
 
         return;
+
     }
 
 
+    // Validate phone number
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        document.getElementById("customer-phone").setCustomValidity(
+            "Enter a valid 10-digit phone number."
+        );
+
+        orderForm.reportValidity();
+
+        document.getElementById("customer-phone").setCustomValidity("");
+
+        return;
+
+    }
+
+
+    // Validate food selection
     if (!foodId) {
 
         document.getElementById("food-item").reportValidity();
 
         return;
+
     }
 
 
+    // Validate quantity
     if (!Number.isInteger(quantity) || quantity < 1) {
 
         document.getElementById("quantity").reportValidity();
 
         return;
+
     }
 
 
+    // Find selected food item
     const item = menuItems.find(
-        food => food.id === foodId
+        food => Number(food.id) === foodId
     );
 
     if (!item) {
+
+        showToast("Please select a valid food item.");
+
         return;
+
     }
 
 
-    const total = calcTotal(item.price, quantity);
+    // Calculate total
+    const total = calcTotal(Number(item.price), quantity);
 
 
     // Store order temporarily
@@ -422,9 +457,15 @@ orderForm.addEventListener("submit", function(event) {
 
         name: name,
 
+        phone: phone,
+
         food: item.name,
 
+        foodId: item.id,
+
         quantity: quantity,
+
+        price: Number(item.price),
 
         total: total,
 
@@ -440,42 +481,86 @@ orderForm.addEventListener("submit", function(event) {
 
 
 // ==================================
-// 9. CONFIRM ORDER
+// 9. CONFIRM ORDER AND SAVE TO SUPABASE
 // ==================================
 
-confirmOrderButton.addEventListener("click", function() {
+confirmOrderButton.addEventListener("click", async function() {
 
     if (!pendingOrder) {
         return;
     }
 
-    const orders = getOrders();
+    const order = pendingOrder;
 
-    orders.push(pendingOrder);
+    // Prevent multiple submissions
+    confirmOrderButton.disabled = true;
 
-    saveOrders(orders);
+    confirmOrderButton.textContent = "Placing Order...";
 
-    displayOrders();
+    try {
 
-    // Close modal
-    hideModal();
+        // Save order to Supabase
+        await placeOrder({
 
-    // Reset form
-    orderForm.reset();
+            customer_name: order.name,
 
-    // Show toast notification
-    toast.textContent = "Added to cart!";
+            phone: order.phone,
 
-    showToast();
+            items: [
+                {
+                    id: order.foodId,
+                    name: order.food,
+                    price: order.price,
+                    quantity: order.quantity
+                }
+            ],
 
-    // Clear temporary order
-    pendingOrder = null;
+            total_amount: order.total
+
+        });
+
+
+        // Save recent order locally after successful submission
+        const orders = getOrders();
+
+        orders.push(order);
+
+        saveOrders(orders);
+
+        // Update recent orders section
+        displayOrders();
+
+        // Close modal
+        hideModal();
+
+        // Reset form
+        orderForm.reset();
+
+        // Show success notification
+        showToast("Order placed successfully!");
+
+        // Clear pending order
+        pendingOrder = null;
+
+    } catch (error) {
+
+        console.error("Order confirmation failed:", error);
+
+        showToast("Order failed! Please try again.");
+
+    } finally {
+
+        confirmOrderButton.disabled = false;
+
+        confirmOrderButton.textContent = "Yes, Confirm Order";
+
+    }
 
 });
 
 
 // ==================================
-// 10. CLEAR ORDERS
+// 10. CLEAR RECENT ORDERS
 // ==================================
 
 document.getElementById("clear-orders")
@@ -484,6 +569,8 @@ document.getElementById("clear-orders")
         clearOrders();
 
         displayOrders();
+
+        showToast("Recent orders cleared.");
 
     });
 
